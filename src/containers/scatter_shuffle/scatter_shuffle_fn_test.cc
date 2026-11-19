@@ -459,6 +459,7 @@ TEST(ScatterShuffleFnTest, RejectsMessageWithMismatchedRunId) {
   ScatterShuffleHeader header;
   ASSERT_TRUE(context.Unencrypted()[0].key.UnpackTo(&header));
   EXPECT_EQ(header.header_type_case(), ScatterShuffleHeader::kIntegrityFault);
+  EXPECT_FALSE(fn.CurrentBatchParameters().has_value());
 }
 
 TEST(ScatterShuffleFnTest, RejectsMessageWithNonZeroShuffleCount) {
@@ -478,6 +479,7 @@ TEST(ScatterShuffleFnTest, RejectsMessageWithNonZeroShuffleCount) {
   ScatterShuffleHeader header;
   ASSERT_TRUE(context.Unencrypted()[0].key.UnpackTo(&header));
   EXPECT_EQ(header.header_type_case(), ScatterShuffleHeader::kIntegrityFault);
+  EXPECT_FALSE(fn.CurrentBatchParameters().has_value());
 }
 
 TEST(ScatterShuffleFnTest, RejectsMessageWithMismatchedMetricEpochKeyInBatch) {

@@ -98,6 +98,7 @@ absl::Status GatherShuffleFn::OnRecord(const ShuffledMessage& input, DoContext& 
           .ToStatus();
     }
     expected_group_size_ = *expected_size;
+    messages_.reserve(static_cast<size_t>(*expected_group_size_));
   } else {
     if (input.metric_epoch_key() != *expected_metric_epoch_key_) {
       context.IncrementCounter(kInputRecordDropped);
