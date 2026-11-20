@@ -66,6 +66,7 @@ cc_library(
     hdrs = ["ingestion_verification_transform.h"],
     deps = [
         ":ingestion_verification_fn",
+        "//src/containers/base:memory_telemetry",
         "//src/proto:config_constraints_cc_proto",
         "@abseil-cpp//absl/container:flat_hash_set",
         "@abseil-cpp//absl/status:statusor",

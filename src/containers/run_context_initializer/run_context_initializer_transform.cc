@@ -20,6 +20,7 @@
 #include "absl/status/statusor.h"
 #include "containers/fns/confidential_transform_server.h"
 #include "containers/fns/fn_factory.h"
+#include "src/containers/base/memory_telemetry.h"
 #include "src/containers/run_context_initializer/run_context_initializer_fn.h"
 
 namespace cobalt::trusted_shuffler {
@@ -41,7 +42,7 @@ std::unique_ptr<FnConfidentialTransform> CreateRunContextInitializerTransform(
     std::unique_ptr<oak::crypto::EncryptionKeyHandle> encryption_key_handle,
     std::shared_ptr<const oak::containers::sdk::OrchestratorClient> orchestrator_client) {
   oak::crypto::SigningKeyHandle* raw_signing_key_handle = signing_key_handle.get();
-  return std::make_unique<FnConfidentialTransform>(
+  return CreateFnWithMemoryTelemetry(
       std::move(signing_key_handle),
       [raw_signing_key_handle, orchestrator_client](
           const google::protobuf::Any& configuration,

@@ -62,6 +62,7 @@ cc_library(
     hdrs = ["run_context_initializer_transform.h"],
     deps = [
         ":run_context_initializer_fn",
+        "//src/containers/base:memory_telemetry",
         "@abseil-cpp//absl/status:statusor",
         "@confidential-federated-compute//containers/fns",
         "@oak//cc/containers/sdk:orchestrator_client",

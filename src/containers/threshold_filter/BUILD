@@ -63,6 +63,7 @@ cc_library(
     hdrs = ["threshold_filter_transform.h"],
     deps = [
         ":threshold_filter_fn",
+        "//src/containers/base:memory_telemetry",
         "@abseil-cpp//absl/status:statusor",
         "@confidential-federated-compute//containers/fns:fns",
         "@oak//cc/crypto:encryption_key",

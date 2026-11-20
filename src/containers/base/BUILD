@@ -25,6 +25,49 @@ cc_library(
 )
 
 cc_library(
+    name = "memory_telemetry",
+    srcs = ["memory_telemetry.cc"],
+    hdrs = ["memory_telemetry.h"],
+    deps = [
+        ":counter_names",
+        "@abseil-cpp//absl/status",
+        "@abseil-cpp//absl/status:statusor",
+        "@abseil-cpp//absl/strings",
+        "@confidential-federated-compute//containers/fns:fns",
+        "@federated-compute//fcp/protos/confidentialcompute:confidential_transform_cc_proto",
+        "@oak//cc/crypto:encryption_key",
+        "@oak//cc/crypto:signing_key",
+        "@protobuf//:any_cc_proto",
+    ],
+)
+
+cc_test(
+    name = "memory_telemetry_test",
+    srcs = ["memory_telemetry_test.cc"],
+    deps = [
+        ":counter_names",
+        ":memory_telemetry",
+        "//src/testing:fake_context",
+        "//src/testing:fake_keys",
+        "@abseil-cpp//absl/log:check",
+        "@abseil-cpp//absl/status",
+        "@abseil-cpp//absl/status:status_matchers",
+        "@abseil-cpp//absl/status:statusor",
+        "@abseil-cpp//absl/strings",
+        "@confidential-federated-compute//containers:session",
+        "@confidential-federated-compute//containers/fns:fns",
+        "@federated-compute//fcp/protos/confidentialcompute:confidential_transform_cc_proto",
+        "@federated-compute//fcp/protos/confidentialcompute:kms_cc_proto",
+        "@googletest//:gtest_main",
+        "@grpc//:grpc++",
+        "@oak//cc/crypto:client_encryptor",
+        "@oak//cc/crypto:encryption_key",
+        "@oak//proto/crypto:crypto_cc_proto",
+        "@protobuf//:any_cc_proto",
+    ],
+)
+
+cc_library(
     name = "pipeline_nodes",
     hdrs = ["pipeline_nodes.h"],
 )

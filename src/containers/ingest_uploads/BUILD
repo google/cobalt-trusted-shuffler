@@ -106,6 +106,7 @@ cc_library(
     hdrs = ["ingest_uploads_transform.h"],
     deps = [
         ":ingest_uploads_fn",
+        "//src/containers/base:memory_telemetry",
         "@abseil-cpp//absl/status:statusor",
         "@confidential-federated-compute//containers/fns:fns",
         "@protobuf//:any_cc_proto",

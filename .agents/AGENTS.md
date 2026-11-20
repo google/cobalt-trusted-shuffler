@@ -160,6 +160,7 @@ Define necessary schemas according to their scope:
      - Increment the `"integrity_fault-count"` counter any time an integrity fault is signaled or emitted.
 2. **`foo_bar_transform.h` / `foo_bar_transform.cc`**:
    - Subclass `confidential_federated_compute::fns::FnFactory`.
+   - Build the transform with `CreateFnWithMemoryTelemetry` (`//src/containers/base:memory_telemetry`) so the container automatically captures its startup memory baseline and emits memory telemetry counters on finalization.
    - Provide factory function:
      ```cpp
      std::unique_ptr<confidential_federated_compute::fns::FnConfidentialTransform>

@@ -66,6 +66,7 @@ cc_library(
     hdrs = ["scatter_shuffle_transform.h"],
     deps = [
         ":scatter_shuffle_fn",
+        "//src/containers/base:memory_telemetry",
         "@abseil-cpp//absl/status",
         "@abseil-cpp//absl/status:statusor",
         "@confidential-federated-compute//containers/fns:fns",

@@ -24,6 +24,7 @@
 #include "containers/fns/fn.h"
 #include "containers/fns/fn_factory.h"
 #include "google/protobuf/any.pb.h"
+#include "src/containers/base/memory_telemetry.h"
 #include "src/containers/gather_shuffle/gather_shuffle_fn.h"
 
 namespace cobalt::trusted_shuffler {
@@ -43,7 +44,7 @@ absl::StatusOr<std::unique_ptr<Fn>> GatherShuffleFnFactory::CreateFn() const {
 std::unique_ptr<FnConfidentialTransform> CreateGatherShuffleTransform(
     std::unique_ptr<oak::crypto::SigningKeyHandle> signing_key_handle,
     std::unique_ptr<oak::crypto::EncryptionKeyHandle> encryption_key_handle) {
-  return std::make_unique<FnConfidentialTransform>(
+  return CreateFnWithMemoryTelemetry(
       std::move(signing_key_handle),
       [](const google::protobuf::Any& configuration,
          const google::protobuf::Any& config_constraints,

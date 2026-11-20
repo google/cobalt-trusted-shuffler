@@ -65,6 +65,7 @@ cc_library(
     hdrs = ["gather_shuffle_transform.h"],
     deps = [
         ":gather_shuffle_fn",
+        "//src/containers/base:memory_telemetry",
         "@abseil-cpp//absl/status:statusor",
         "@confidential-federated-compute//containers/fns:fns",
         "@oak//cc/crypto:encryption_key",

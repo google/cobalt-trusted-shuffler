@@ -25,6 +25,7 @@
 #include "containers/fns/confidential_transform_server.h"
 #include "containers/fns/fn_factory.h"
 #include "google/protobuf/any.pb.h"
+#include "src/containers/base/memory_telemetry.h"
 #include "src/containers/ingestion_verification/ingestion_verification_fn.h"
 #include "src/proto/config_constraints.pb.h"
 
@@ -81,9 +82,9 @@ absl::StatusOr<std::unique_ptr<FnFactory>> ProvideIngestionVerificationFnFactory
 std::unique_ptr<FnConfidentialTransform> CreateIngestionVerificationTransform(
     std::unique_ptr<oak::crypto::SigningKeyHandle> signing_key_handle,
     std::unique_ptr<oak::crypto::EncryptionKeyHandle> encryption_key_handle) {
-  return std::make_unique<FnConfidentialTransform>(std::move(signing_key_handle),
-                                                   ProvideIngestionVerificationFnFactory,
-                                                   std::move(encryption_key_handle));
+  return CreateFnWithMemoryTelemetry(std::move(signing_key_handle),
+                                     ProvideIngestionVerificationFnFactory,
+                                     std::move(encryption_key_handle));
 }
 
 }  // namespace cobalt::trusted_shuffler

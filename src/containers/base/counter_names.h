@@ -45,6 +45,9 @@ inline constexpr absl::string_view kEncryptedOutputRecordCount = "encrypted_outp
 inline constexpr absl::string_view kUnencryptedOutputRecordCount =
     "unencrypted_output_record-count";
 inline constexpr absl::string_view kIntegrityFaultCount = "integrity_fault-count";
+inline constexpr absl::string_view kPeakContainerRssBytes = "peak_container_rss-bytes";
+inline constexpr absl::string_view kPeakVmMemoryBytes = "peak_vm_memory-bytes";
+inline constexpr absl::string_view kTotalVmMemoryBytes = "total_vm_memory-bytes";
 
 }  // namespace cobalt::trusted_shuffler
 

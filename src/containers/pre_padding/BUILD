@@ -64,6 +64,7 @@ cc_library(
     hdrs = ["pre_padding_transform.h"],
     deps = [
         ":pre_padding_fn",
+        "//src/containers/base:memory_telemetry",
         "@abseil-cpp//absl/status:statusor",
         "@confidential-federated-compute//containers/fns:fns",
         "@oak//cc/crypto:encryption_key",
