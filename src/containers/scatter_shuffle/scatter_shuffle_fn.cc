@@ -79,6 +79,15 @@ absl::Status ScatterShuffleFn::OnRecord(const ShuffledMessage& message, DoContex
         .ToStatus();
   }
 
+  if (message.run_id() != verified_result_->run_context.run_id()) {
+    return fault_handler_.SignalFault("Message run_id mismatch.", *this, context).ToStatus();
+  }
+
+  if (message.shuffle_count() != 0) {
+    return fault_handler_.SignalFault("Message shuffle_count must be 0.", *this, context)
+        .ToStatus();
+  }
+
   const MetricEpochKey& metric_epoch_key = message.metric_epoch_key();
 
   // On first message record: compute batching parameters for this partition.
@@ -92,21 +101,13 @@ absl::Status ScatterShuffleFn::OnRecord(const ShuffledMessage& message, DoContex
     }
     expected_metric_epoch_key_ = metric_epoch_key;
     batch_parameters_ = *std::move(batch_parameters);
+    messages_.reserve(static_cast<size_t>(batch_parameters_->actual_batch_size));
   } else {
     // Validate key against expected_metric_epoch_key_.
     if (metric_epoch_key != *expected_metric_epoch_key_) {
       return fault_handler_.SignalFault("MetricEpochKey mismatch in batch.", *this, context)
           .ToStatus();
     }
-  }
-
-  if (message.run_id() != verified_result_->run_context.run_id()) {
-    return fault_handler_.SignalFault("Message run_id mismatch.", *this, context).ToStatus();
-  }
-
-  if (message.shuffle_count() != 0) {
-    return fault_handler_.SignalFault("Message shuffle_count must be 0.", *this, context)
-        .ToStatus();
   }
 
   // Enforce batch size bound.
