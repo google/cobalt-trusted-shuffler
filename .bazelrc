@@ -44,3 +44,7 @@ test --strategy=CopyToDirectory=local
 
 # Disable layering check to bypass errors in external dependencies.
 build --features=-layering_check
+
+# Enable COSE/CBOR support in federated-compute (disabled by default upstream)
+# so containers can decode KMS keys and encrypt/decrypt HPKE blobs.
+build --@federated-compute//fcp/confidentialcompute:support_cbor=true

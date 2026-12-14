@@ -45,9 +45,9 @@ bazel_dep(name = "oak")
 
 archive_override(
     module_name = "federated-compute",
-    integrity = "sha256-jMrmTFRcRysQZ6QDrwNdwGhxHLYyS/2QK3D+SBboSkU=",
-    strip_prefix = "federated-compute-9a644dfbeef1225540577a85e1c2dfd8f15c7ff9",
-    urls = ["https://github.com/google-parfait/federated-compute/archive/9a644dfbeef1225540577a85e1c2dfd8f15c7ff9.tar.gz"],
+    integrity = "sha256-uT+u+YC/TIJOvwvk1dufREVFSH0TeJYf6s8bhZzdWlY=",
+    strip_prefix = "federated-compute-54e17642991a95bcdedf2350dac518c518ae8372",
+    urls = ["https://github.com/google-parfait/federated-compute/archive/54e17642991a95bcdedf2350dac518c518ae8372.tar.gz"],
 )
 
 archive_override(

@@ -16,6 +16,22 @@ load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
 
 package(default_visibility = ["//visibility:public"])
 
+cc_test(
+    name = "cose_hpke_test",
+    srcs = ["cose_hpke_test.cc"],
+    deps = [
+        "@abseil-cpp//absl/status:status_matchers",
+        "@abseil-cpp//absl/status:statusor",
+        "@abseil-cpp//absl/strings",
+        "@confidential-federated-compute//containers:crypto",
+        "@confidential-federated-compute//containers:crypto_test_utils",
+        "@federated-compute//fcp/confidentialcompute:crypto",
+        "@federated-compute//fcp/protos/confidentialcompute:confidential_transform_cc_proto",
+        "@googletest//:gtest_main",
+        "@protobuf//:any_cc_proto",
+    ],
+)
+
 cc_library(
     name = "secure_random",
     srcs = ["secure_random.cc"],
